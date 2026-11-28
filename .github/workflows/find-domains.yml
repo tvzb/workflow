@@ -44,7 +44,7 @@ jobs:
           SPACESHIP_API_KEY: ${{ secrets.SPACESHIP_API_KEY }}
           SPACESHIP_API_SECRET: ${{ secrets.SPACESHIP_API_SECRET }}
           MAX_CANDIDATES: ${{ inputs.max_candidates || '12000' }}
-        run: python scripts/scan.py
+        run: python scan.py
 
       - name: 上传筛选结果
         if: always()
