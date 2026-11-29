@@ -1,3 +1,25 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+六位数字 .xyz 域名筛选器（尾号 18/58/68/78/88/98 谐音精选 · Spaceship 双重核验优化版）
+
+核心优化：
+1. 严格锁定目标尾号：仅生成以 18 / 58 / 68 / 78 / 88 / 98 结尾的 6 位数字，不浪费 API 额度。
+2. 谐音词库去重与扩容：针对中文吉利谐音（一路发/我要发/一起发/我就发/路路发/顺发/久发等）
+   采用 3+3、4+2、2+4、2+2+2 及视觉规律号（AABBCC / ABCABC / AAABBB / ABABAB）多维生成。
+3. 智能避讳：默认排除含“4”的普通组合（保留“1314一生一世”等公认吉祥谐音），可通过环境变量开关。
+4. 精准限流：基于单次请求实际耗时动态补齐间隔，在遵守 Spaceship 30次/30秒限制的前提下提速。
+5. 实时落盘防丢失：每双重确认一个可注册域名立即追加写入 output/available_live.txt，
+   防止 GitHub Actions 超时或中途中断导致结果丢失；结束后输出按评分排序的 output/available.txt。
+
+环境变量：
+- SPACESHIP_API_KEY      （必填）
+- SPACESHIP_API_SECRET   （必填）
+- MAX_CANDIDATES         （可选，默认 10000，最多 100000）
+- TARGET_SUFFIXES        （可选，默认 "18,58,68,78,88,98"）
+- EXCLUDE_FOUR           （可选，默认 "1"，设为 "0" 则不排除数字 4）
+"""
+
 import itertools
 import os
 import sys
@@ -498,5 +520,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-xyz_6digit_finder_v2.py
-目前显示的是“xyz_6digit_finder_v2.py”。
